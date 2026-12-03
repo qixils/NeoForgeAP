@@ -11,7 +11,7 @@ public class SandRain implements Trap {
     @Override
     public void trigger(MinecraftServer server, ServerPlayer player) {
         server.execute(() -> {
-            ServerLevel world = (ServerLevel) player.level(); //TODO: Possible issue?
+            ServerLevel world = player.level(); //TODO: Possible issue?
             Vec3 pos = player.position();
             int radius = 5;
             for (int x = (int) pos.x - radius; x <= (int) pos.x + radius; x++) {
