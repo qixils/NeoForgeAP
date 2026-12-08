@@ -78,6 +78,7 @@ public class APItems {
     public static final ResourceKey<APItem> ITEMSTACK_THE_ARROW = id("itemstack/the_arrow");
     public static final ResourceKey<APItem> ITEMSTACK_THIRTY_TWO_ARROW = id("itemstack/thirty_two_arrow");
     public static final ResourceKey<APItem> ITEMSTACK_SHULKER_BOX = id("itemstack/shulker_box");
+    public static final ResourceKey<APItem> ITEMSTACK_DAMAGED_ANVIL = id("itemstack/damaged_anvil");
 
     // Experience
     public static final ResourceKey<APItem> EXPERIENCE_FIVE_HUNDRED = id("experience/five_hundred");
@@ -346,6 +347,10 @@ public class APItems {
         context.register(ITEMSTACK_SHULKER_BOX,
                 APItem.ofReward(
                         new ItemReward(new ItemStackTemplate(Items.SHULKER_BOX, 1))));
+
+        context.register(ITEMSTACK_DAMAGED_ANVIL,
+                APItem.ofReward(
+                        new ItemReward(new ItemStackTemplate(Items.DAMAGED_ANVIL, 1))));
 
         context.register(EXPERIENCE_FIVE_HUNDRED,
                 APItem.ofReward(

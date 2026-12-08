@@ -101,6 +101,7 @@ public class ItemManager {
         map.put(52L, APItems.COMPASS_TRIAL_CHAMBERS);
         map.put(53L, APItems.COMPASS_SULFUR_CAVES);
         map.put(54L, APItems.COMPASS_UNVISITED_BIOMES);
+        map.put(55L, APItems.ITEMSTACK_DAMAGED_ANVIL);
     });
 
 //    long index = 51L;
