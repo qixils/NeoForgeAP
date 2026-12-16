@@ -84,7 +84,7 @@ public class APRandomizer {
     @NotNull
     static private final APMCData apmcData;
     static private final IntSet VALID_VERSIONS = IntSet.of(
-            11 // 26.2
+            12 // 26.3
     );
     @NotNull
     static private BlockPos jailCenter = BlockPos.ZERO;
