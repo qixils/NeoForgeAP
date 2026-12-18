@@ -22,10 +22,11 @@ public class SlotData {
     public int include_insane_advancements;
     public int include_postgame_advancements;
     public int advancement_goal;
-    public long minecraft_world_seed;
+    public String minecraft_world_seed;
     public int client_version;
 
-    //public boolean connected = false; //TODO: See if we can find out if we're connected through here
+    // public boolean connected = false; //TODO: See if we can find out if we're
+    // connected through here
 
     @SerializedName("MC35")
     public boolean MC35 = false;
@@ -38,9 +39,9 @@ public class SlotData {
 
     transient public final List<ItemStack> startingItemStacks = new ArrayList<>();
 
-    //public boolean isConnected(){
-    //    return connected;
-    //}
+    // public boolean isConnected(){
+    // return connected;
+    // }
     public boolean getMC35() {
         return MC35;
     }
@@ -57,7 +58,7 @@ public class SlotData {
         return client_version;
     }
 
-    public long getMinecraft_world_seed() {
+    public String getMinecraft_world_seed() {
         return minecraft_world_seed;
     }
 
@@ -87,8 +88,8 @@ public class SlotData {
 
                 ItemStack iStack = new ItemStack(item.item(), amount, item.components());
                 // TODO: figure out how to parse a string of components into actual components
-//                if(object.has("nbt"))
-//                    iStack.set(TagParser.parseTag(object.get("nbt").getAsString()));
+                // if(object.has("nbt"))
+                // iStack.set(TagParser.parseTag(object.get("nbt").getAsString()));
 
                 startingItemStacks.add(iStack);
 

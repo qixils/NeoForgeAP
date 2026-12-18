@@ -17,7 +17,7 @@ import java.util.Map;
 public class APMCData {
 
     @SerializedName("world_seed")
-    public long world_seed;
+    public String world_seed;
     @SerializedName("structures")
     public Map<String, String> structures;
     @SerializedName("seed_name")
