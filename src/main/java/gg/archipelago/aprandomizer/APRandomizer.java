@@ -223,7 +223,7 @@ public class APRandomizer {
     }
 
     public APRandomizer(IEventBus modEventBus) {
-        LOGGER.info("Minecraft Archipelago 26.3 v2.3.0 Randomizer initializing.");
+        LOGGER.info("Minecraft Archipelago 26.3 v2.3.1 Randomizer initializing.");
 
         // Register ourselves for server and other game events we are interested in
         IEventBus forgeBus = NeoForge.EVENT_BUS;
