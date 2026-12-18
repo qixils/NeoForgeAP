@@ -21,7 +21,6 @@ import gg.archipelago.aprandomizer.modifiers.APStructureModifiers;
 import gg.archipelago.aprandomizer.structures.APStructureSets;
 import gg.archipelago.aprandomizer.structures.APTemplatePools;
 import gg.archipelago.aprandomizer.timelines.APTimelines;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.advancements.AdvancementProvider;
 import net.minecraft.data.advancements.packs.*;
@@ -37,7 +36,6 @@ import net.neoforged.neoforge.registries.NeoForgeRegistries;
 
 import java.util.List;
 import java.util.Set;
-import java.util.concurrent.CompletableFuture;
 
 @EventBusSubscriber(modid = APRandomizer.MODID)
 public class APDataGenerator {
@@ -68,13 +66,11 @@ public class APDataGenerator {
     }
     @SubscribeEvent
     public static void onLookup(GatherDataEvent.Client gatherDataEvent){
-        CompletableFuture<HolderLookup.Provider> reloadLookup = gatherDataEvent.getReloadableLookupProvider();
-
-        gatherDataEvent.addProvider(new APDamageTypeTagsProvider(gatherDataEvent.getGenerator().getPackOutput(), reloadLookup));
-        gatherDataEvent.addProvider(new APDataMapProvider(gatherDataEvent.getGenerator().getPackOutput(), reloadLookup));
-        gatherDataEvent.addProvider(new APBiomeTagsProvider(gatherDataEvent.getGenerator().getPackOutput(), reloadLookup));
-        gatherDataEvent.addProvider(new APStructureTagsProvider(gatherDataEvent.getGenerator().getPackOutput(), reloadLookup));
-        gatherDataEvent.addProvider(new APGlobalLootModifierProvider(gatherDataEvent.getGenerator().getPackOutput(), reloadLookup));
-        gatherDataEvent.addProvider(new APTimelineTagsProvider(gatherDataEvent.getGenerator().getPackOutput(), reloadLookup));
+        gatherDataEvent.addProvider(APDamageTypeTagsProvider::new);
+        gatherDataEvent.addProvider(APDataMapProvider::new);
+        gatherDataEvent.addProvider(APBiomeTagsProvider::new);
+        gatherDataEvent.addProvider(APStructureTagsProvider::new);
+        gatherDataEvent.addProvider(APGlobalLootModifierProvider::new);
+        gatherDataEvent.addProvider(APTimelineTagsProvider::new);
         }
 }

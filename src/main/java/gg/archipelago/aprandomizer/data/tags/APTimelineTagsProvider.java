@@ -1,6 +1,5 @@
 package gg.archipelago.aprandomizer.data.tags;
 
-import gg.archipelago.aprandomizer.APRandomizer;
 import gg.archipelago.aprandomizer.timelines.APTimelines;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
@@ -14,7 +13,7 @@ import java.util.concurrent.CompletableFuture;
 public class APTimelineTagsProvider extends TagsProvider<Timeline> {
 
     public APTimelineTagsProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> provider) {
-        super(output, Registries.TIMELINE, provider, APRandomizer.MODID);
+        super(output, Registries.TIMELINE, provider);
     }
 
     @Override

@@ -1,6 +1,5 @@
 package gg.archipelago.aprandomizer.data.tags;
 
-import gg.archipelago.aprandomizer.APRandomizer;
 import gg.archipelago.aprandomizer.tags.APBiomeTags;
 import net.minecraft.core.HolderLookup.Provider;
 import net.minecraft.data.PackOutput;
@@ -13,7 +12,7 @@ import java.util.concurrent.CompletableFuture;
 public class APBiomeTagsProvider extends BiomeTagsProvider {
 
     public APBiomeTagsProvider(PackOutput output, CompletableFuture<Provider> provider) {
-        super(output, provider, APRandomizer.MODID);
+        super(output, provider);
     }
 
     @Override

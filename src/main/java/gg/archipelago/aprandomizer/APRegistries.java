@@ -17,4 +17,5 @@ public class APRegistries {
     public static final ResourceKey<Registry<MapCodec<? extends APLocation>>> ARCHIPELAGO_LOCATION_TYPE = ResourceKey.createRegistryKey(Identifier.fromNamespaceAndPath(APRandomizer.MODID, "archipelago_location_type"));
     public static final ResourceKey<Registry<MapCodec<? extends StructureLevelReference>>> STRUCTURE_LEVEL_REFERENCE = ResourceKey.createRegistryKey(Identifier.fromNamespaceAndPath(APRandomizer.MODID, "structure_level_reference"));
     public static final ResourceKey<Registry<MapCodec<? extends CompassTarget>>> COMPASS_TARGET_TYPE = ResourceKey.createRegistryKey(Identifier.fromNamespaceAndPath(APRandomizer.MODID, "compass_target_type"));
+
 }

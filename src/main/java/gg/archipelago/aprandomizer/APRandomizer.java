@@ -84,7 +84,7 @@ public class APRandomizer {
     @NotNull
     static private final APMCData apmcData;
     static private final IntSet VALID_VERSIONS = IntSet.of(
-            12 // 26.3
+            13 // 26.4
     );
     @NotNull
     static private BlockPos jailCenter = BlockPos.ZERO;
@@ -223,7 +223,7 @@ public class APRandomizer {
     }
 
     public APRandomizer(IEventBus modEventBus) {
-        LOGGER.info("Minecraft Archipelago 26.3 v2.3.1 Randomizer initializing.");
+        LOGGER.info("Minecraft Archipelago 26.4.1 v2.4.0 Randomizer initializing.");
 
         // Register ourselves for server and other game events we are interested in
         IEventBus forgeBus = NeoForge.EVENT_BUS;

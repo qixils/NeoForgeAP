@@ -1,8 +1,8 @@
 package gg.archipelago.aprandomizer.common.commands;
 
 import com.mojang.brigadier.CommandDispatcher;
-import com.mojang.brigadier.arguments.IntegerArgumentType;
-import com.mojang.brigadier.arguments.StringArgumentType;
+import net.minecraft.commands.arguments.IntegerArgument;
+import net.minecraft.commands.arguments.StringArgument;
 import com.mojang.brigadier.context.CommandContext;
 import gg.archipelago.aprandomizer.APRandomizer;
 import gg.archipelago.aprandomizer.ap.APClient;
@@ -26,26 +26,26 @@ public class ConnectCommand {
                 Commands.literal("connect") //base slash command is "connect"
                         .executes(context -> connectToAPServer(context, null, -2, null))
                         //take the first argument as a string and name it "Address"
-                        .then(Commands.argument("Address", StringArgumentType.string())
+                        .then(Commands.argument("Address", StringArgument.string())
                                 .executes(context -> connectToAPServer(
                                         context,
-                                        StringArgumentType.getString(context, "Address"),
+                                        StringArgument.getString(context, "Address"),
                                         -1,
                                         null
                                 ))
-                                .then(Commands.argument("Port", IntegerArgumentType.integer())
+                                .then(Commands.argument("Port", IntegerArgument.integer())
                                         .executes(context -> connectToAPServer(
                                                 context,
-                                                StringArgumentType.getString(context, "Address"),
-                                                IntegerArgumentType.getInteger(context, "Port"),
+                                                StringArgument.getString(context, "Address"),
+                                                IntegerArgument.getInteger(context, "Port"),
                                                 null
                                         ))
-                                        .then(Commands.argument("Password", StringArgumentType.string())
+                                        .then(Commands.argument("Password", StringArgument.string())
                                                 .executes(context -> connectToAPServer(
                                                         context,
-                                                        StringArgumentType.getString(context, "Address"),
-                                                        IntegerArgumentType.getInteger(context, "Port"),
-                                                        StringArgumentType.getString(context, "Password")
+                                                        StringArgument.getString(context, "Address"),
+                                                        IntegerArgument.getInteger(context, "Port"),
+                                                        StringArgument.getString(context, "Password")
                                                 ))
                                         )
                                 )

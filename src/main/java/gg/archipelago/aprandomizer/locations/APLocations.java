@@ -152,6 +152,8 @@ public class APLocations {
     public static final ResourceKey<APLocation> VANILLA_ADVENTURE_SPEAR_MANY_MOBS = id("vanilla/adventure/spear_many_mobs");
     //26.2 "Chaos Cubed" advancements
     public static final ResourceKey<APLocation> VANILLA_HUSBANDRY_UH_OH = id("vanilla/husbandry/uh_oh");
+    //26.4 "Deep Freeze" advancements
+    public static final ResourceKey<APLocation> VANILLA_ADVENTURE_WHAT_GOES_AROUND_COMES_AROUND = id("vanilla/adventure/what_goes_around_comes_around");
     private static ResourceKey<APLocation> id(String name) {
         return ResourceKey.create(APRegistries.ARCHIPELAGO_LOCATION, Identifier.fromNamespaceAndPath(APRandomizer.MODID, name));
     }
@@ -301,5 +303,7 @@ public class APLocations {
         context.register(VANILLA_ADVENTURE_SPEAR_MANY_MOBS, new AdvancementLocation(Identifier.withDefaultNamespace("adventure/spear_many_mobs")));
         //26.2 advancements
         context.register(VANILLA_HUSBANDRY_UH_OH, new AdvancementLocation(Identifier.withDefaultNamespace("husbandry/uh_oh")));
+        //26.4 advancements
+        context.register(VANILLA_ADVENTURE_WHAT_GOES_AROUND_COMES_AROUND, new AdvancementLocation(Identifier.withDefaultNamespace("adventure/what_goes_around_comes_around")));
     }
 }

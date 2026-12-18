@@ -164,6 +164,8 @@ public class AdvancementManager {
         map.put(APLocations.VANILLA_ADVENTURE_SPEAR_MANY_MOBS, 137L);
         // 26.2 advancements
         map.put(APLocations.VANILLA_HUSBANDRY_UH_OH, 138L);
+        //26.4 advancements
+        map.put(APLocations.VANILLA_ADVENTURE_WHAT_GOES_AROUND_COMES_AROUND, 139L);
     });
 
     private final LongSet earnedAdvancements = new LongOpenHashSet();

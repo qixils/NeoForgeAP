@@ -32,8 +32,8 @@ public class OnCommand {
         if (!APRandomizer.isRace()) {
             return;
         }
-        CommandSourceStack source = event.getParseResults().getContext().getSource();
-        String command = event.getParseResults().getReader().getRead();
+        CommandSourceStack source = event.getExecutionContext();
+        String command = event.getParseResults().commandString();
         for (String allowedCommand : ALLOWED_COMMANDS)
             if (command.startsWith(allowedCommand) || command.startsWith("/" + allowedCommand))
                 return;

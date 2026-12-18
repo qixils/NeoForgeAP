@@ -1,6 +1,5 @@
 package gg.archipelago.aprandomizer.data.loot;
 
-import gg.archipelago.aprandomizer.APRandomizer;
 import gg.archipelago.aprandomizer.data.loot.modifiers.OverrideItemLootModifier;
 import net.minecraft.advancements.predicates.ItemPredicate;
 import net.minecraft.core.Holder;
@@ -21,7 +20,7 @@ import java.util.concurrent.CompletableFuture;
 public class APGlobalLootModifierProvider extends GlobalLootModifierProvider {
 
     public APGlobalLootModifierProvider(PackOutput output, CompletableFuture<Provider> registries) {
-        super(output, registries, APRandomizer.MODID);
+        super(output, registries);
     }
 
     @Override

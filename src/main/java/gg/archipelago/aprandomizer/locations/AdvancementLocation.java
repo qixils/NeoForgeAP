@@ -20,8 +20,7 @@ public record AdvancementLocation(Identifier advancement) implements APLocation 
 
     @Override
     public void give(ServerPlayer player) {
-        if (player.level().getServer() == null)
-            return;
+        player.level();
         AdvancementHolder advancementHolder = player.level().getServer().getAdvancements().get(advancement);
         if (advancementHolder == null)
             return;
@@ -36,8 +35,7 @@ public record AdvancementLocation(Identifier advancement) implements APLocation 
 
     @Override
     public boolean hasFound(ServerPlayer player) {
-        if (player.level().getServer() == null)
-            return false;
+        player.level();
         AdvancementHolder advancementHolder = player.level().getServer().getAdvancements().get(advancement);
         if (advancementHolder == null)
             return false;

@@ -1,5 +1,13 @@
 [
   {
+    "version": "2.4.0+26.4.1",
+    "channel": "release",
+    "data": 13,
+    "java": 25,
+    "minecraft": "26.4.1",
+    "url": "https://github.com/qixils/NeoForgeAP/releases/download/v2.4.0/aprandomizer-2.4.0-26.4.1.jar"
+  },
+  {
     "version": "2.3.1+26.3",
     "channel": "release",
     "data": 12,

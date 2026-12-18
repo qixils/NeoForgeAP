@@ -1,7 +1,6 @@
 package gg.archipelago.aprandomizer.common.commands;
 
 import com.mojang.brigadier.CommandDispatcher;
-import com.mojang.brigadier.arguments.BoolArgumentType;
 import com.mojang.brigadier.context.CommandContext;
 import gg.archipelago.aprandomizer.APRandomizer;
 import gg.archipelago.aprandomizer.SlotData;
@@ -9,6 +8,7 @@ import gg.archipelago.aprandomizer.common.Utils.TitleQueue;
 import gg.archipelago.aprandomizer.common.Utils.Utils;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
+import net.minecraft.commands.arguments.BooleanArgument;
 import net.minecraft.network.chat.Component;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -25,14 +25,14 @@ public class APCommand {
                         //First sub-command to set/retreive deathlink status
                         .then(Commands.literal("deathlink")
                                 .executes(APCommand::queryDeathLink)
-                                .then(Commands.argument("value", BoolArgumentType.bool())
+                                .then(Commands.argument("value", BooleanArgument.bool())
                                         .executes(APCommand::setDeathLink)
                                 )
                         )
                         //Second sub-command to set/retreive MC35 status
                         .then(Commands.literal("mc35")
                                 .executes(APCommand::queryMC35)
-                                .then(Commands.argument("value", BoolArgumentType.bool())
+                                .then(Commands.argument("value", BooleanArgument.bool())
                                         .executes(APCommand::setMC35)
                                 )
                         )
@@ -68,7 +68,7 @@ public class APCommand {
             return 0;
         }
 
-        slotData.deathlink = BoolArgumentType.getBool(source, "value");
+        slotData.deathlink = BooleanArgument.getBool(source, "value");
         boolean deathlink = slotData.deathlink;
         if (deathlink) {
             APRandomizer.getAP().addTag("DeathLink");
@@ -100,7 +100,7 @@ public class APCommand {
             return 0;
         }
 
-        slotData.MC35 = BoolArgumentType.getBool(source, "value");
+        slotData.MC35 = BooleanArgument.getBool(source, "value");
         boolean mc35 = slotData.MC35;
         if (mc35) {
             APRandomizer.getAP().addTag("MC35");

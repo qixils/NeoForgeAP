@@ -1,6 +1,5 @@
 package gg.archipelago.aprandomizer.data.tags;
 
-import gg.archipelago.aprandomizer.APRandomizer;
 import gg.archipelago.aprandomizer.APStructures;
 import gg.archipelago.aprandomizer.tags.APStructureTags;
 import net.minecraft.core.HolderLookup.Provider;
@@ -13,7 +12,7 @@ import java.util.concurrent.CompletableFuture;
 public class APStructureTagsProvider extends StructureTagsProvider {
 
     public APStructureTagsProvider(PackOutput output, CompletableFuture<Provider> provider) {
-        super(output, provider, APRandomizer.MODID);
+        super(output, provider);
     }
 
     @Override

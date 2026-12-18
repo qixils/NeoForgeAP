@@ -1,6 +1,5 @@
 package gg.archipelago.aprandomizer.data.tags;
 
-import gg.archipelago.aprandomizer.APRandomizer;
 import gg.archipelago.aprandomizer.tags.APDamageTypeTags;
 import net.minecraft.core.HolderLookup.Provider;
 import net.minecraft.data.PackOutput;
@@ -12,7 +11,7 @@ import java.util.concurrent.CompletableFuture;
 public class APDamageTypeTagsProvider extends DamageTypeTagsProvider {
 
     public APDamageTypeTagsProvider(PackOutput output, CompletableFuture<Provider> lookupProvider) {
-        super(output, lookupProvider, APRandomizer.MODID);
+        super(output, lookupProvider);
     }
 
     @Override
