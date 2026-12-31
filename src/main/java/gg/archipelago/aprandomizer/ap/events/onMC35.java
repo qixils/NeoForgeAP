@@ -14,6 +14,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.phys.Vec3;
 
+import java.util.List;
 import java.util.Optional;
 import java.util.concurrent.ThreadLocalRandom;
 
@@ -32,29 +33,33 @@ public class onMC35 {
 
         int sourceSlot = event.getInt("source");
         if (sourceSlot != apClient.getSlot()) {
-            int randPlayer = ThreadLocalRandom.current().nextInt(server.getPlayerCount());
-            ServerPlayer player = server.getPlayerList().getPlayers().get(randPlayer);
-            CompoundTag eNBT = new CompoundTag();
-            try {
-                if (event.containsKey("nbt"))
-                    eNBT = TagParser.parseCompoundFully(event.getString("nbt"));
-            } catch (CommandSyntaxException ignored) {
-            }
-            eNBT.putString("id", event.getString("enemy"));
-            Entity entity = EntityType.loadEntityRecursive(eNBT, player.level(), new EntitySpawnRequest(EntitySpawnReason.MOB_SUMMONED, false), (spawnEntity) -> {
-                Vec3 pos = player.position();
-                Vec3 offset = Utils.getRandomPosition(pos, 10);
-                spawnEntity.snapTo(offset.x, offset.y, offset.z, spawnEntity.yRotO, spawnEntity.xRotO);
-                return spawnEntity;
-            });
-            if (entity != null) {
-                if (entity instanceof LivingEntity livingEntity) {
-                    livingEntity.heal(livingEntity.getMaxHealth());
-                    livingEntity.setLastHurtByPlayer(player, 100);
-                }
-                player.level().addFreshEntity(entity);
-            }
+            server.execute(() -> {
+                List<ServerPlayer> players = server.getPlayerList().getPlayers();
+                if (players.isEmpty()) return;
 
+                int randPlayer = ThreadLocalRandom.current().nextInt(players.size());
+                ServerPlayer player = players.get(randPlayer);
+                CompoundTag eNBT = new CompoundTag();
+                try {
+                    if (event.containsKey("nbt"))
+                        eNBT = TagParser.parseCompoundFully(event.getString("nbt"));
+                } catch (CommandSyntaxException ignored) {
+                }
+                eNBT.putString("id", event.getString("enemy"));
+                Entity entity = EntityType.loadEntityRecursive(eNBT, player.level(), new EntitySpawnRequest(EntitySpawnReason.MOB_SUMMONED, false), (spawnEntity) -> {
+                    Vec3 pos = player.position();
+                    Vec3 offset = Utils.getRandomPosition(pos, 10);
+                    spawnEntity.snapTo(offset.x, offset.y, offset.z, spawnEntity.yRotO, spawnEntity.xRotO);
+                    return spawnEntity;
+                });
+                if (entity != null) {
+                    if (entity instanceof LivingEntity livingEntity) {
+                        livingEntity.heal(livingEntity.getMaxHealth());
+                        livingEntity.setLastHurtByPlayer(player, 100);
+                    }
+                    player.level().addFreshEntity(entity);
+                }
+            });
         }
     }
 }
